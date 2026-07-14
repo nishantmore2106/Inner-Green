@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  /* Global brand colors */
+  --color-bg-primary: #3D4039;
+  --color-bg-secondary: #353831;
+  --color-bg-darker: #292D27;
+  --color-surface-light: #F1F1EC;
+  --color-text-white: #F3F3EE;
+  --color-text-muted: rgba(243, 243, 238, 0.64);
+  --color-text-dim: rgba(243, 243, 238, 0.42);
+  --color-text-dark: #252823;
+  --color-moss-green: #66813B;
+  --color-moss-highlight: #8FAE53;
+  --color-moss-muted: #56684A;
+  --color-hairline: rgba(255, 255, 255, 0.10);
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto; /* Handled by Lenis smooth scroll */
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-white);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg-darker);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-moss-muted);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-moss-green);
+  }
+}
+
+/* Custom cursor hide utilities for mouse devices */
+@media (pointer: fine) {
+  body, a, button, select, input, [role="button"] {
+    cursor: none !important;
+  }
+}
+
+/* Hide horizontal scroll for lenis */
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  scroll-overflow: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
