@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useSpring } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
+import { ASSETS } from "../types";
 
 export default function LivingSystemSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -166,7 +167,7 @@ export default function LivingSystemSection() {
               className="absolute z-20 w-[240px] h-[180px] drop-shadow-[0_45px_70px_rgba(0,0,0,0.5)]"
             >
               <img
-                src="/src/assets/images/card_moss_stone_1784049890208.jpg"
+                src={ASSETS.CARD_MOSS_STONE}
                 alt="Sculptural stone fragment"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover rounded-[50px] grayscale brightness-75 border border-white/10"
@@ -183,7 +184,7 @@ export default function LivingSystemSection() {
               className="absolute right-4 top-10 z-30 w-[110px] h-[140px]"
             >
               <img
-                src="/src/assets/images/card_roots_1784049873459.jpg"
+                src={ASSETS.CARD_ROOTS}
                 alt="Botanical fragment"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover rounded-[28px] border border-white/10 shadow-2xl brightness-90"
@@ -200,7 +201,7 @@ export default function LivingSystemSection() {
               className="absolute left-8 bottom-6 z-10 w-[140px] h-[100px]"
             >
               <img
-                src="/src/assets/images/product_green_spaces_1784049907187.jpg"
+                src={ASSETS.PRODUCT_GREEN_SPACES}
                 alt="Miniature moss hill"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover rounded-[32px] border border-white/10 shadow-xl brightness-50"
